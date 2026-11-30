@@ -1,0 +1,1 @@
+PAGE 14:07 UTC checkout-api p95 latency 4.2s, error rate 9 percent, env prod

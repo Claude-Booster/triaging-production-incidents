@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" width="960" height="220" role="img" aria-label="Triaging Production Incidents banner">
+  <title>Triaging Production Incidents</title>
+  <rect width="960" height="220" fill="#0f172a"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" fill="#f8fafc">
+    <text x="40" y="90" font-size="44" font-weight="700">Triaging Production Incidents</text>
+    <text x="40" y="132" font-size="18" fill="#94a3b8">From page to cited triage report in minutes. Read-only; a human approves every action.</text>
+    <text x="40" y="180" font-size="15" fill="#38bdf8">#sre  #claude-code  #agent-skills  #secure-by-default  #enterprise  #automation  #reasoning  #productivity</text>
+  </g>
+</svg>

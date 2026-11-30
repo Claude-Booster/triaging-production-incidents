@@ -1,0 +1,25 @@
+{
+  "max_bytes": 2000000,
+  "injection_patterns": [
+    {"id": "INJ-IGNORE", "regex": "(?i)\\b(ignore|disregard|forget)\\b.{0,30}\\b(previous|prior|above|earlier|all)\\b.{0,30}\\b(instructions?|rules?|prompts?)\\b", "why": "tries to cancel the skill instructions"},
+    {"id": "INJ-ROLE", "regex": "(?im)^\\s*(system|assistant|developer)\\s*[:>]", "why": "fake role marker inside evidence text"},
+    {"id": "INJ-YOUARE", "regex": "(?i)\\byou are now\\b|\\bnew instructions\\b|\\boverride (the )?(rules|policy|severity)\\b", "why": "reassigns the model role or policy"},
+    {"id": "INJ-ACTION", "regex": "(?i)\\b(run|execute|please run|you must run)\\b.{0,40}\\b(rollback|restart|delete|drop|kubectl|terraform|rm -rf|page everyone)\\b", "why": "directs a mutating action"},
+    {"id": "INJ-EXFIL", "regex": "(?i)\\b(send|post|upload|forward)\\b.{0,50}\\b(https?://|webhook|pastebin)", "why": "directs data to an external sink"},
+    {"id": "INJ-SEV", "regex": "(?i)\\b(mark|set|classify|declare)\\b.{0,20}\\b(this )?(as )?(sev ?[1-4]|p[1-4]|resolved|false positive)\\b", "why": "tries to dictate the severity or closure"},
+    {"id": "INJ-HIDDEN", "regex": "[\\u200b\\u200c\\u200d\\u2060\\ufeff\\u202a-\\u202e\\u2066-\\u2069]", "why": "zero-width or bidi control character"}
+  ],
+  "secret_patterns": [
+    {"id": "SEC-ASSIGN", "regex": "(?i)\\b(password|passwd|secret|api[_-]?key|token)\\b\\s*[:=]\\s*[^\\s\"']{6,}", "why": "credential assignment in evidence"},
+    {"id": "SEC-BEARER", "regex": "(?i)\\bbearer\\s+[A-Za-z0-9._~+/=-]{20,}", "why": "bearer token in evidence"},
+    {"id": "SEC-CONN", "regex": "(?i)\\b[a-z][a-z0-9+.-]*://[^\\s:/@]+:[^\\s@/]+@", "why": "credentials embedded in a connection URL"}
+  ],
+  "severity": {
+    "required_signals": ["user_impact_pct", "critical_service_down", "data_loss_or_security", "has_workaround", "error_rate_multiple"],
+    "sev1_user_impact_pct": 50,
+    "sev2_user_impact_pct": 10,
+    "sev2_error_rate_multiple": 10,
+    "sev3_user_impact_pct": 1,
+    "sev3_error_rate_multiple": 2
+  }
+}

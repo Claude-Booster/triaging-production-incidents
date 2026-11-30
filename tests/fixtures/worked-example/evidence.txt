@@ -1,0 +1,4 @@
+14:03:11 ERROR checkout-api connection pool exhausted: payments-db
+14:03:12 ERROR checkout-api connection pool exhausted: payments-db
+14:04:40 WARN checkout-api retry 2 of 3 for payments-db
+14:01:00 DEPLOY payments-client 2.8.0

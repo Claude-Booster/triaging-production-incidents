@@ -1,0 +1,8 @@
+{
+  "confidence": "low",
+  "missing_signals": [
+    "data_loss_or_security",
+    "has_workaround"
+  ],
+  "severity": "SEV2"
+}

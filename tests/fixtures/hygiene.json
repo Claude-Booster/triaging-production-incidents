@@ -1,0 +1,1 @@
+{"banned_script_tokens": ["subprocess", "os.system", "eval(", "exec(", "compile(", "__import__", "pickle", "socket", "urllib", "requests"], "banned_text_fragments": [["curl ", "|"], [".", "env"], ["mcp", ".json"], ["<!", "--"], ["data:", "image"], ["data:", "text"]]}
