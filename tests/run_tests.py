@@ -11,6 +11,17 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parent.parent
 FIX = ROOT / "tests" / "fixtures"
 
+# Hardening files are repository tooling, not part of the skill (see the submission set).
+REPO_INFRA = {".git", ".githooks", ".github", ".gitignore", "CLAUDE.md"}
+
+
+def own_files():
+    """Yield the skill's own files: everything except the top-level repository tooling."""
+    for p in ROOT.rglob("*"):
+        if p.relative_to(ROOT).parts[0] not in REPO_INFRA:
+            yield p
+
+
 sys.path.insert(0, str(ROOT / "scripts"))
 import triage_helper as helper  # noqa: E402
 
@@ -209,7 +220,7 @@ class StructureTests(unittest.TestCase):
             self.assertTrue((ROOT / rel).exists(), rel)
 
     def test_no_forbidden_or_hidden(self):
-        for p in ROOT.rglob("*"):
+        for p in own_files():
             if p.is_file() and p.suffix in {".md", ".json", ".py", ".svg", ".yaml", ""} and ".skillspector" not in p.name:
                 text = p.read_text(encoding="utf-8", errors="replace")
                 self.assertIsNone(re.search(HIDDEN, text), p.name)
