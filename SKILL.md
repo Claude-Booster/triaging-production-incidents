@@ -1,9 +1,8 @@
 ---
 name: triaging-production-incidents
-description: >-
-  Triages a production alert by gathering context from observability and ticketing systems, proposing severity and likely causes, and drafting a status update and next steps. Use when the user is responding to an incident, on-call page, or alert.
+description: Triages a production alert by gathering context from observability and ticketing systems, proposing severity and likely causes, and drafting a status update and next steps. Use when the user is responding to an incident, on-call page, or alert.
 license: MIT
-allowed-tools: [Read, Grep, Observability:get_metrics, Observability:search_logs, ServiceNow:search_incidents]
+allowed-tools: Read, Grep, Observability:get_metrics, Observability:search_logs, ServiceNow:search_incidents
 metadata:
   version: 0.1.0
   category: SRE / IT Service Management
@@ -11,8 +10,7 @@ metadata:
   owner: ACME
   deployment: Enterprise-integrated (observability + ITSM)
   tags: "sre, claude-code, agent-skills, secure-by-default, enterprise, automation, reasoning, productivity"
-compatibility: >-
-  Claude Code 2.x; portable to Codex/Cursor via the agentskills.io SKILL.md open spec. See deployment notes; secure-by-default, least-privilege configuration.
+compatibility: Claude Code 2.x; portable to Codex/Cursor via the agentskills.io SKILL.md open spec. See deployment notes; secure-by-default, least-privilege configuration.
 ---
 
 # Triaging Production Incidents
