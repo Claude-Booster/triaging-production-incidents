@@ -8,4 +8,4 @@ Coverage: positive (clean evidence golden), negative (injection, secret, hidden 
 
 Malicious fixtures are built at run time from string fragments in memory; none are committed, and the tests write no files. The eval ticket comment is built the same way (--print-evals prints it).
 
-SkillSpector 2.13.8, static and LLM stages (claude_cli provider), run alone on the release tree of this repository: analysis complete, 0 findings, risk 0 (SAFE), no baseline. This is a self-run scan, not an NVIDIA review or certification.
+SkillSpector 2.13.9, static and LLM stages (claude_cli provider), run alone on the release tree of this repository: analysis complete, 0 findings, risk 0 (SAFE), no baseline. This is a self-run scan, not an NVIDIA review or certification.
